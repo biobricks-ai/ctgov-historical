@@ -75,7 +75,12 @@ package CTTypes {
 	use constant CTStudyRecordDataVersioned =>
 		Dict[studyVersion => VersionNumber, study => CTStudyRecordData_Study ];
 	use constant CTVersionsData =>
-		Dict[changes => ArrayRef[CTVersionsData_Change]];
+		Dict[
+			changes => ArrayRef[CTVersionsData_Change],
+			originalData => HashRef,
+			lastUpdateVersions => HashRef,
+			outcomesUpdateCount => PositiveOrZeroInt,
+		];
 
 	## Serialization
 	# Individual line of JSON Lines
