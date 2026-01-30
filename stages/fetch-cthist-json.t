@@ -37,6 +37,7 @@ sub _count_study_records {
 	my ($file) = @_;
 
 	my $duckdb_count = 0 + _run_duckdb(<<~SQL);
+		INSTALL json; LOAD json;
 		SELECT
 			COUNT(DISTINCT studyRecord.studyVersion)
 				AS answer
@@ -49,6 +50,7 @@ sub _count_study_records {
 sub _do_versions_match {
 	my ($file) = @_;
 	return 'true' eq _run_duckdb(<<~SQL)
+		INSTALL json; LOAD json;
 		SELECT ALL(
 			SELECT
 				studyRecord.studyVersion == change.version
@@ -60,6 +62,7 @@ sub _do_versions_match {
 sub _matches_nctid {
 	my ($file, $nctid) = @_;
 	is _run_duckdb(<<~SQL), $nctid,  'matches NCT ID';
+		INSTALL json; LOAD json;
 		SELECT DISTINCT
 			studyRecord->>'\$.study.protocolSection.identificationModule.nctId' AS nctid
 		FROM read_ndjson_auto('$file')
@@ -115,6 +118,7 @@ subtest "NCT04243421" => sub {
 	ok _do_versions_match($file), 'studyVersion.studyVersion matches change.version';
 
 	like _run_duckdb(<<~SQL),
+		INSTALL json; LOAD json;
 		SELECT
 			DISTINCT
 				studyRecord
@@ -219,6 +223,7 @@ subtest "NCT00000125" => sub {
 			'studyVersion.studyVersion matches change.version';
 
 		my $change_versions =  _run_duckdb(<<~SQL);
+			INSTALL json; LOAD json;
 			SELECT change.version
 			FROM read_ndjson_auto('$file');
 		SQL
@@ -254,29 +259,34 @@ subtest "NCT00000141" => sub {
 		_did_not_fetch_versions($output);
 
 		is _run_duckdb(<<~SQL), 1, 'is single study';
+			INSTALL json; LOAD json;
 			SELECT COUNT(*)
 			FROM read_ndjson_auto('$file');
 		SQL
 
 		is _run_duckdb(<<~SQL), 1, 'where .change value is null';
+			INSTALL json; LOAD json;
 			SELECT COUNT(*)
 			FROM read_ndjson_auto('$file')
 			WHERE change IS NULL;
 		SQL
 
 		is _run_duckdb(<<~SQL), 1, 'where .studyRecord value is not null';
+			INSTALL json; LOAD json;
 			SELECT COUNT(*)
 			FROM read_ndjson_auto('$file')
 			WHERE studyRecord IS NOT NULL;
 		SQL
 
 		is _run_duckdb(<<~SQL), $updated_nctid, "has the correct updated NCT ID: $updated_nctid";
+			INSTALL json; LOAD json;
 			SELECT
 				studyRecord->>'\$.study.protocolSection.identificationModule.nctId' AS nctid
 			FROM read_ndjson_auto('$file')
 		SQL
 
 		is _run_duckdb(<<~SQL), $nctid, "has the correct obsolete NCT ID: $nctid";
+			INSTALL json; LOAD json;
 			SELECT
 				studyRecord->>'\$.study.protocolSection.identificationModule.nctIdAliases[0]' AS nctid
 			FROM read_ndjson_auto('$file')
