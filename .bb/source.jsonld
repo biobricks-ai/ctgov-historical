@@ -1,0 +1,46 @@
+{
+  "@context": "../../context/source.context.jsonld",
+  "@type": "dcat:Dataset",
+  "@id": "https://biobricks.ai/bricks/ctgov-historical",
+  "dcterms:title": "ClinicalTrials.gov historical study records (source URL unconfirmed in repo)",
+  "dcterms:description": "A brick intended to hold historical ClinicalTrials.gov study records, converted to parquet. The repository is an initial-commit-only scaffold from the biobricks brick-template: its download stage (stages/01_download.sh) pulls a list of files from an FTP base and downloads them, but the FTP base variable is left blank (export ftpbase=\"\"), no data has been built (dvc.lock is empty), and no upstream URL is recorded anywhere in the repo. The name and sibling bricks (ctgov-aact, ctgov-kg) strongly suggest the intended source is the U.S. National Library of Medicine's ClinicalTrials.gov historical/archive records, but this cannot be confirmed from the repository.",
+  "dcterms:license": {
+    "@id": "UNSTATED",
+    "dcterms:title": "No license determinable: the brick is an unbuilt template scaffold with a blank download source (ftpbase=\"\") and no recorded upstream URL."
+  },
+  "biobricks:licenseName": "Undetermined -- source endpoint not recorded in repo",
+  "biobricks:licenseClass": "unknown",
+  "biobricks:merckCommercialUse": "unknown",
+  "biobricks:licenseEvidence": [
+    {
+      "source": "stages/01_download.sh",
+      "quote": "# Define the FTP base address\nexport ftpbase=\"\"",
+      "confidence": "high"
+    },
+    {
+      "source": ".git (single commit) / dvc.lock",
+      "quote": "git log: '390bece Initial commit'; dvc.lock is 25 bytes (empty) -- no brick data was built and no upstream URL is recorded.",
+      "confidence": "high"
+    },
+    {
+      "source": "https://www.nlm.nih.gov/web_policies.html",
+      "quote": "Works produced by the U.S. government are not subject to copyright protection in the United States. Any such works found on National Library of Medicine (NLM) Web sites may be freely used or reproduced without permission in the U.S.",
+      "confidence": "low"
+    }
+  ],
+  "biobricks:reviewed": false,
+  "biobricks:reviewNotes": "Determined by annotation agent (BioBricks licensing-provenance annotator). This brick is an unbuilt scaffold: the download script's FTP base address is blank (export ftpbase=\"\"), there is a single 'Initial commit', dvc.lock is empty, and no brick data or upstream URL exists in the repo. The exact provenance therefore cannot be verified. Based on the name 'ctgov-historical' and its sibling ClinicalTrials.gov bricks, the intended source is almost certainly NLM ClinicalTrials.gov historical records, which would be a U.S. Government Work in the public domain -- but because this is inference and the actual download endpoint is undetermined, licenseClass and merckCommercialUse are set to unknown per the conservative policy. HUMAN MUST CHECK: identify and record the real download source (FTP/HTTP endpoint), confirm it is NLM ClinicalTrials.gov (public domain) and not a third-party redistributor with different terms, then reclassify (likely open/permitted if confirmed as ClinicalTrials.gov).",
+  "dcterms:publisher": "U.S. National Library of Medicine (presumed, unconfirmed)",
+  "prov:wasDerivedFrom": [
+    {
+      "@type": "dcat:Dataset",
+      "@id": "https://clinicaltrials.gov/",
+      "dcterms:title": "ClinicalTrials.gov historical study records (presumed upstream; endpoint unconfirmed)",
+      "dcterms:license": {
+        "@id": "UNSTATED",
+        "dcterms:title": "Upstream endpoint unconfirmed; license undetermined (presumed NLM public domain but not verified)."
+      },
+      "dcterms:publisher": "U.S. National Library of Medicine"
+    }
+  ]
+}
